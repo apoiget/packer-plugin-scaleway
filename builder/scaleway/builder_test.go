@@ -2,6 +2,8 @@ package scaleway_test
 
 import (
 	"errors"
+	"regexp"
+	"strings"
 	"testing"
 
 	packersdk "github.com/hashicorp/packer-plugin-sdk/packer"
