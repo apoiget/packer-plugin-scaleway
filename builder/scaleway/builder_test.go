@@ -368,4 +368,49 @@ func TestBuilderPrepare_DisablePublicIP(t *testing.T) {
 	if b.Config.DisablePublicIP != expected {
 		t.Fatalf("disable_public_ip found %t, expected %t", b.Config.DisablePublicIP, expected)
 	}
+
+	if !b.Config.UsePrivateIP {
+		t.Fatal("disable_public_ip should imply use_private_ip")
+	}
+}
+
+func TestBuilderPrepare_PrivateIPRequiresPrivateNetwork(t *testing.T) {
+	for _, key := range []string{"disable_public_ip", "use_private_ip"} {
+		t.Run(key, func(t *testing.T) {
+			var b scaleway.Builder
+
+			config := testConfig()
+			config[key] = true
+
+			_, _, err := b.Prepare(config)
+			if err == nil {
+				t.Fatal("should have error")
+			}
+		})
+	}
+}
+
+func TestBuilderPrepare_UsePrivateIP(t *testing.T) {
+	var b scaleway.Builder
+
+	config := testConfig()
+	config["use_private_ip"] = true
+	config["private_network_ids"] = []string{"11111111-1111-1111-1111-111111111111"}
+
+	_, warnings, err := b.Prepare(config)
+	if len(warnings) > 0 {
+		t.Fatalf("bad: %#v", warnings)
+	}
+
+	if err != nil {
+		t.Fatalf("should not have error: %s", err)
+	}
+
+	if !b.Config.UsePrivateIP {
+		t.Fatal("use_private_ip should be true")
+	}
+
+	if b.Config.DisablePublicIP {
+		t.Fatal("use_private_ip should not imply disable_public_ip")
+	}
 }
