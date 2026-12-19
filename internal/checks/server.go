@@ -19,6 +19,7 @@ type ServerCheck struct {
 
 	tags                    []string
 	adminPwdEncryptSSHKeyID *string
+	securityGroup *string
 }
 
 func Server(zone scw.Zone, name string) *ServerCheck {
@@ -36,6 +37,12 @@ func (c *ServerCheck) Tags(tags []string) *ServerCheck {
 
 func (c *ServerCheck) AdminPasswordEncryptionSSHKeyID(sshKeyID string) *ServerCheck {
 	c.adminPwdEncryptSSHKeyID = &sshKeyID
+
+	return c
+}
+
+func (c *ServerCheck) SecurityGroupID(secgrpID string) *ServerCheck {
+	c.securityGroup = &secgrpID
 
 	return c
 }

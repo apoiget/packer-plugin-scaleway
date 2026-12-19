@@ -120,6 +120,8 @@ can also be supplied to override the typical auto-generated key:
   private network of `private_network_ids` instead of its public IP
   IPv4 is preferred over IPv6
 
+- `security_group_id` (string) - The ID of the security group to attached to the server
+
 - `admin_password_encryption_ssh_key_id` (string) - The ID of the SSH Key used to encrypt the admin password on Windows instances
 
 - `api_token` (string) - Deprecated: use SecretKey instead
